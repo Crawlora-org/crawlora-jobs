@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crawlora-jobs"
+version = "0.1.0"
+description = "Python client for Crawlora's hosted Jobs API. Access job search, posting details and apply links across employer sites, public employment services, and job boards."
+readme = "README.md"
+keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "jobs", "jobs-api", "jobs-scraper", "jobs-data", "jobs-job-search", "jobs-public-employment-services", "jobs-job-boards"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crawlora" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+]
+dependencies = ["typing-extensions>=4.7; python_version < '3.11'"]
+
+[project.optional-dependencies]
+async = ["httpx>=0.27"]
+test = ["mypy>=1.11", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=jobs-python-homepage"
+Documentation = "https://crawlora.net/docs?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=jobs-python-api-docs"
+Repository = "https://github.com/Crawlora-org/crawlora-jobs"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["crawlora_jobs"]
+
+[tool.setuptools.package-data]
+"crawlora_jobs" = ["py.typed", "*.pyi"]

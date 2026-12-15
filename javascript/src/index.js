@@ -1,0 +1,194 @@
+import { groups } from "./operations.js";
+import {
+  CrawloraClient,
+  CrawloraClientError,
+  CrawloraError,
+  CrawloraNetworkError,
+  CrawloraServerError
+} from "./client.js";
+
+export class JobsClient extends CrawloraClient {
+  constructor(options = {}) {
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-jobs-js/0.1.0" });
+    this["amazonJobsCategories"] = (...args) => this.request("amazon-jobs-categories", ...args);
+    this["amazonJobsJob"] = (...args) => this.request("amazon-jobs-job", ...args);
+    this["amazonJobsSearch"] = (...args) => this.request("amazon-jobs-search", ...args);
+    this["appleJobsJob"] = (...args) => this.request("apple-jobs-job", ...args);
+    this["appleJobsLocations"] = (...args) => this.request("apple-jobs-locations", ...args);
+    this["appleJobsSearch"] = (...args) => this.request("apple-jobs-search", ...args);
+    this["arbeidsplassenAd"] = (...args) => this.request("arbeidsplassen-ad", ...args);
+    this["arbeidsplassenFilters"] = (...args) => this.request("arbeidsplassen-filters", ...args);
+    this["arbeidsplassenLocations"] = (...args) => this.request("arbeidsplassen-locations", ...args);
+    this["arbeidsplassenSearch"] = (...args) => this.request("arbeidsplassen-search", ...args);
+    this["arbeitsagenturEmployer"] = (...args) => this.request("arbeitsagentur-employer", ...args);
+    this["arbeitsagenturFilters"] = (...args) => this.request("arbeitsagentur-filters", ...args);
+    this["arbeitsagenturInternships"] = (...args) => this.request("arbeitsagentur-internships", ...args);
+    this["arbeitsagenturJob"] = (...args) => this.request("arbeitsagentur-job", ...args);
+    this["arbeitsagenturJobs"] = (...args) => this.request("arbeitsagentur-jobs", ...args);
+    this["arbeitsagenturOccupations"] = (...args) => this.request("arbeitsagentur-occupations", ...args);
+    this["arbeitsagenturPlaces"] = (...args) => this.request("arbeitsagentur-places", ...args);
+    this["arbeitsagenturSuggest"] = (...args) => this.request("arbeitsagentur-suggest", ...args);
+    this["buscadordeempleoFilters"] = (...args) => this.request("buscadordeempleo-filters", ...args);
+    this["buscadordeempleoSearch"] = (...args) => this.request("buscadordeempleo-search", ...args);
+    this["buscadordeempleoVacancy"] = (...args) => this.request("buscadordeempleo-vacancy", ...args);
+    this["dpsaCircular"] = (...args) => this.request("dpsa-circular", ...args);
+    this["dpsaCirculars"] = (...args) => this.request("dpsa-circulars", ...args);
+    this["dpsaPost"] = (...args) => this.request("dpsa-post", ...args);
+    this["dpsaPosts"] = (...args) => this.request("dpsa-posts", ...args);
+    this["euresFilters"] = (...args) => this.request("eures-filters", ...args);
+    this["euresJob"] = (...args) => this.request("eures-job", ...args);
+    this["euresLocations"] = (...args) => this.request("eures-locations", ...args);
+    this["euresOccupations"] = (...args) => this.request("eures-occupations", ...args);
+    this["euresSearch"] = (...args) => this.request("eures-search", ...args);
+    this["euresSkills"] = (...args) => this.request("eures-skills", ...args);
+    this["euresStats"] = (...args) => this.request("eures-stats", ...args);
+    this["findajobFilters"] = (...args) => this.request("findajob-filters", ...args);
+    this["findajobJob"] = (...args) => this.request("findajob-job", ...args);
+    this["findajobLocations"] = (...args) => this.request("findajob-locations", ...args);
+    this["findajobSearch"] = (...args) => this.request("findajob-search", ...args);
+    this["googleJobsJob"] = (...args) => this.request("google-jobs-job", ...args);
+    this["googleJobsSearch"] = (...args) => this.request("google-jobs-search", ...args);
+    this["helloworkCodes"] = (...args) => this.request("hellowork-codes", ...args);
+    this["helloworkFilters"] = (...args) => this.request("hellowork-filters", ...args);
+    this["helloworkJob"] = (...args) => this.request("hellowork-job", ...args);
+    this["helloworkSearch"] = (...args) => this.request("hellowork-search", ...args);
+    this["hkiesFilters"] = (...args) => this.request("hkies-filters", ...args);
+    this["hkiesJob"] = (...args) => this.request("hkies-job", ...args);
+    this["hkiesJobTitles"] = (...args) => this.request("hkies-job-titles", ...args);
+    this["hkiesSearch"] = (...args) => this.request("hkies-search", ...args);
+    this["ibmJobsFilters"] = (...args) => this.request("ibm-jobs-filters", ...args);
+    this["ibmJobsJob"] = (...args) => this.request("ibm-jobs-job", ...args);
+    this["ibmJobsSearch"] = (...args) => this.request("ibm-jobs-search", ...args);
+    this["indeedCountries"] = (...args) => this.request("indeed-countries", ...args);
+    this["indeedJob"] = (...args) => this.request("indeed-job", ...args);
+    this["indeedLocationsSuggest"] = (...args) => this.request("indeed-locations-suggest", ...args);
+    this["indeedSearch"] = (...args) => this.request("indeed-search", ...args);
+    this["iskurDistricts"] = (...args) => this.request("iskur-districts", ...args);
+    this["iskurFilters"] = (...args) => this.request("iskur-filters", ...args);
+    this["iskurJob"] = (...args) => this.request("iskur-job", ...args);
+    this["iskurOccupations"] = (...args) => this.request("iskur-occupations", ...args);
+    this["iskurSearch"] = (...args) => this.request("iskur-search", ...args);
+    this["jobbankJob"] = (...args) => this.request("jobbank-job", ...args);
+    this["jobbankJobTitlesSuggest"] = (...args) => this.request("jobbank-job-titles-suggest", ...args);
+    this["jobbankJobHowToApply"] = (...args) => this.request("jobbank-job-how-to-apply", ...args);
+    this["jobbankLocationsSuggest"] = (...args) => this.request("jobbank-locations-suggest", ...args);
+    this["jobbankSearch"] = (...args) => this.request("jobbank-search", ...args);
+    this["jobbankSearchFacets"] = (...args) => this.request("jobbank-search-facets", ...args);
+    this["jobroomJob"] = (...args) => this.request("jobroom-job", ...args);
+    this["jobroomLocalitiesSuggest"] = (...args) => this.request("jobroom-localities-suggest", ...args);
+    this["jobroomOccupationLabels"] = (...args) => this.request("jobroom-occupation-labels", ...args);
+    this["jobroomOccupationsSuggest"] = (...args) => this.request("jobroom-occupations-suggest", ...args);
+    this["jobroomSearch"] = (...args) => this.request("jobroom-search", ...args);
+    this["jobroomSearchFilters"] = (...args) => this.request("jobroom-search-filters", ...args);
+    this["ashbyBoard"] = (...args) => this.request("jobs-ashby-board", ...args);
+    this["companySearch"] = (...args) => this.request("jobs-company-search", ...args);
+    this["eightfoldBoard"] = (...args) => this.request("jobs-eightfold-board", ...args);
+    this["eightfoldJob"] = (...args) => this.request("jobs-eightfold-job", ...args);
+    this["gemBoard"] = (...args) => this.request("jobs-gem-board", ...args);
+    this["greenhouseBoard"] = (...args) => this.request("jobs-greenhouse-board", ...args);
+    this["greenhouseJob"] = (...args) => this.request("jobs-greenhouse-job", ...args);
+    this["gupyBoard"] = (...args) => this.request("jobs-gupy-board", ...args);
+    this["gupyJob"] = (...args) => this.request("jobs-gupy-job", ...args);
+    this["hiringSignals"] = (...args) => this.request("jobs-hiring-signals", ...args);
+    this["icimsBoard"] = (...args) => this.request("jobs-icims-board", ...args);
+    this["icimsJob"] = (...args) => this.request("jobs-icims-job", ...args);
+    this["leverPosting"] = (...args) => this.request("jobs-lever-posting", ...args);
+    this["leverPostings"] = (...args) => this.request("jobs-lever-postings", ...args);
+    this["oracleBoard"] = (...args) => this.request("jobs-oracle-board", ...args);
+    this["oracleJob"] = (...args) => this.request("jobs-oracle-job", ...args);
+    this["personioFeed"] = (...args) => this.request("jobs-personio-feed", ...args);
+    this["phenomBoard"] = (...args) => this.request("jobs-phenom-board", ...args);
+    this["phenomJob"] = (...args) => this.request("jobs-phenom-job", ...args);
+    this["pinpointBoard"] = (...args) => this.request("jobs-pinpoint-board", ...args);
+    this["recruiteeOffer"] = (...args) => this.request("jobs-recruitee-offer", ...args);
+    this["recruiteeOffers"] = (...args) => this.request("jobs-recruitee-offers", ...args);
+    this["ripplingBoard"] = (...args) => this.request("jobs-rippling-board", ...args);
+    this["ripplingJob"] = (...args) => this.request("jobs-rippling-job", ...args);
+    this["smartrecruitersPosting"] = (...args) => this.request("jobs-smartrecruiters-posting", ...args);
+    this["smartrecruitersPostings"] = (...args) => this.request("jobs-smartrecruiters-postings", ...args);
+    this["teamtailorJobs"] = (...args) => this.request("jobs-teamtailor-jobs", ...args);
+    this["ukgBoard"] = (...args) => this.request("jobs-ukg-board", ...args);
+    this["workablePosting"] = (...args) => this.request("jobs-workable-posting", ...args);
+    this["workablePostings"] = (...args) => this.request("jobs-workable-postings", ...args);
+    this["workdayBoard"] = (...args) => this.request("jobs-workday-board", ...args);
+    this["workdayJob"] = (...args) => this.request("jobs-workday-job", ...args);
+    this["jobtechAd"] = (...args) => this.request("jobtech-ad", ...args);
+    this["jobtechComplete"] = (...args) => this.request("jobtech-complete", ...args);
+    this["jobtechSearch"] = (...args) => this.request("jobtech-search", ...args);
+    this["jobtechTaxonomyAutocomplete"] = (...args) => this.request("jobtech-taxonomy-autocomplete", ...args);
+    this["jobtechTaxonomyConcepts"] = (...args) => this.request("jobtech-taxonomy-concepts", ...args);
+    this["jobtechTaxonomyTypes"] = (...args) => this.request("jobtech-taxonomy-types", ...args);
+    this["jobtechTaxonomyVersions"] = (...args) => this.request("jobtech-taxonomy-versions", ...args);
+    this["karirhubCodes"] = (...args) => this.request("karirhub-codes", ...args);
+    this["karirhubSearch"] = (...args) => this.request("karirhub-search", ...args);
+    this["karirhubSkills"] = (...args) => this.request("karirhub-skills", ...args);
+    this["karirhubVacancy"] = (...args) => this.request("karirhub-vacancy", ...args);
+    this["metaJobsJob"] = (...args) => this.request("meta-jobs-job", ...args);
+    this["metaJobsList"] = (...args) => this.request("meta-jobs-list", ...args);
+    this["metaJobsSearch"] = (...args) => this.request("meta-jobs-search", ...args);
+    this["mpsvCodelists"] = (...args) => this.request("mpsv-codelists", ...args);
+    this["mpsvDistricts"] = (...args) => this.request("mpsv-districts", ...args);
+    this["mpsvJob"] = (...args) => this.request("mpsv-job", ...args);
+    this["mpsvMunicipalities"] = (...args) => this.request("mpsv-municipalities", ...args);
+    this["mpsvRegions"] = (...args) => this.request("mpsv-regions", ...args);
+    this["mpsvSearch"] = (...args) => this.request("mpsv-search", ...args);
+    this["mycareersfutureCompaniesSearch"] = (...args) => this.request("mycareersfuture-companies-search", ...args);
+    this["mycareersfutureCompany"] = (...args) => this.request("mycareersfuture-company", ...args);
+    this["mycareersfutureCompanyJobs"] = (...args) => this.request("mycareersfuture-company-jobs", ...args);
+    this["mycareersfutureJob"] = (...args) => this.request("mycareersfuture-job", ...args);
+    this["mycareersfutureJobTitlesSuggest"] = (...args) => this.request("mycareersfuture-job-titles-suggest", ...args);
+    this["mycareersfutureSearch"] = (...args) => this.request("mycareersfuture-search", ...args);
+    this["mycareersfutureSearchFilters"] = (...args) => this.request("mycareersfuture-search-filters", ...args);
+    this["mycareersfutureSkillsSuggest"] = (...args) => this.request("mycareersfuture-skills-suggest", ...args);
+    this["mymsdFilters"] = (...args) => this.request("mymsd-filters", ...args);
+    this["mymsdJob"] = (...args) => this.request("mymsd-job", ...args);
+    this["mymsdLocations"] = (...args) => this.request("mymsd-locations", ...args);
+    this["mymsdSearch"] = (...args) => this.request("mymsd-search", ...args);
+    this["ncsFilters"] = (...args) => this.request("ncs-filters", ...args);
+    this["ncsFunctionalAreas"] = (...args) => this.request("ncs-functional-areas", ...args);
+    this["ncsInternational"] = (...args) => this.request("ncs-international", ...args);
+    this["ncsJob"] = (...args) => this.request("ncs-job", ...args);
+    this["ncsSearch"] = (...args) => this.request("ncs-search", ...args);
+    this["ncsSuggest"] = (...args) => this.request("ncs-suggest", ...args);
+    this["neaimsFilters"] = (...args) => this.request("neaims-filters", ...args);
+    this["neaimsJob"] = (...args) => this.request("neaims-job", ...args);
+    this["neaimsSearch"] = (...args) => this.request("neaims-search", ...args);
+    this["neaimsSimilar"] = (...args) => this.request("neaims-similar", ...args);
+    this["taiwanjobsCodes"] = (...args) => this.request("taiwanjobs-codes", ...args);
+    this["taiwanjobsFilters"] = (...args) => this.request("taiwanjobs-filters", ...args);
+    this["taiwanjobsJob"] = (...args) => this.request("taiwanjobs-job", ...args);
+    this["taiwanjobsSearch"] = (...args) => this.request("taiwanjobs-search", ...args);
+    this["teslaJobsJob"] = (...args) => this.request("tesla-jobs-job", ...args);
+    this["teslaJobsList"] = (...args) => this.request("tesla-jobs-list", ...args);
+    this["tyomarkkinatoriCodes"] = (...args) => this.request("tyomarkkinatori-codes", ...args);
+    this["tyomarkkinatoriJob"] = (...args) => this.request("tyomarkkinatori-job", ...args);
+    this["tyomarkkinatoriOccupations"] = (...args) => this.request("tyomarkkinatori-occupations", ...args);
+    this["tyomarkkinatoriSearch"] = (...args) => this.request("tyomarkkinatori-search", ...args);
+    this["usajobsFilters"] = (...args) => this.request("usajobs-filters", ...args);
+    this["usajobsJob"] = (...args) => this.request("usajobs-job", ...args);
+    this["usajobsSearch"] = (...args) => this.request("usajobs-search", ...args);
+    this["usajobsSuggest"] = (...args) => this.request("usajobs-suggest", ...args);
+    this["work24Codes"] = (...args) => this.request("work24-codes", ...args);
+    this["work24Filters"] = (...args) => this.request("work24-filters", ...args);
+    this["work24Job"] = (...args) => this.request("work24-job", ...args);
+    this["work24Search"] = (...args) => this.request("work24-search", ...args);
+    this["workforceaustraliaFilters"] = (...args) => this.request("workforceaustralia-filters", ...args);
+    this["workforceaustraliaInDemand"] = (...args) => this.request("workforceaustralia-in-demand", ...args);
+    this["workforceaustraliaJob"] = (...args) => this.request("workforceaustralia-job", ...args);
+    this["workforceaustraliaOccupations"] = (...args) => this.request("workforceaustralia-occupations", ...args);
+    this["workforceaustraliaSearch"] = (...args) => this.request("workforceaustralia-search", ...args);
+    this["workforceaustraliaSuggest"] = (...args) => this.request("workforceaustralia-suggest", ...args);
+  }
+}
+
+export { JobsClient as Client };
+export {
+  CrawloraClient,
+  CrawloraClientError,
+  CrawloraError,
+  CrawloraNetworkError,
+  CrawloraServerError
+};
+export { groups, operations, operationCount, OperationIds } from "./operations.js";
+export const VERSION = "0.1.0";
+export default JobsClient;

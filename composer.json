@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/jobs",
+  "description": "PHP client for Crawlora's hosted Jobs API. Access job search, posting details and apply links across employer sites, public employment services, and job boards.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "jobs",
+    "jobs-api",
+    "jobs-scraper",
+    "jobs-data",
+    "jobs-job-search",
+    "jobs-public-employment-services",
+    "jobs-job-boards"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Jobs\\": "php/src/Crawlora/Jobs/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Jobs\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=jobs-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-jobs",
+    "docs": "https://github.com/Crawlora-org/crawlora-jobs/blob/main/php/README.md"
+  }
+}
